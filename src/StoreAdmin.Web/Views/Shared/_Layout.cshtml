@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewBag.Title — Larkspan back-office</title>
+</head>
+<body>
+    <nav>
+        @Html.ActionLink("Storefront orders", "Index", "Orders") |
+        @Html.ActionLink("Phone order", "Phone", "Orders")
+    </nav>
+    @if (TempData["Message"] != null) { <p class="message">@TempData["Message"]</p> }
+    @RenderBody()
+</body>
+</html>

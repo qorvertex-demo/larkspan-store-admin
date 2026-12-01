@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="2f4b1d0e-6a3c-4b8e-9d55-0c7a1e3b9f21" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <EnableDataBinding>false</EnableDataBinding>
+    <Serializer>XmlSerializer</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <Wrapped>false</Wrapped>
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://erp-orders:8080/erp-order-service/OrderService?wsdl" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Extensions>
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

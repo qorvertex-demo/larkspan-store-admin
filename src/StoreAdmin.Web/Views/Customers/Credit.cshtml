@@ -1,0 +1,9 @@
+@model StoreAdmin.Data.CreditPosition
+@{ ViewBag.Title = "Credit " + Model.CustomerNo; }
+<h1>@Model.Name (@Model.CustomerNo)</h1>
+<dl>
+    <dt>Credit limit</dt><dd>@Model.CreditLimit.ToString("C")</dd>
+    <dt>Open balance</dt><dd>@Model.OpenBalance.ToString("C")</dd>
+    <dt>Available</dt><dd>@Model.AvailableCredit.ToString("C")</dd>
+    <dt>On hold</dt><dd>@(Model.CreditHold ? "Yes" : "No")</dd>
+</dl>

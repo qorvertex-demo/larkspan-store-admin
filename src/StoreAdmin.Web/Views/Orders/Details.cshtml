@@ -1,0 +1,11 @@
+@model StoreAdmin.Data.CommerceOrderRow
+@{ ViewBag.Title = "Order " + Model.OrderNumber; }
+<h1>Order @Model.OrderNumber</h1>
+<p>@Model.CustomerRef · @Model.Channel · @Model.Status · @((Model.TotalCents / 100m).ToString("C"))</p>
+<table>
+    <tr><th>#</th><th>SKU</th><th>Product</th><th>Qty</th><th>Unit price</th></tr>
+    @foreach (StoreAdmin.Data.CommerceOrderLineRow l in ViewBag.Lines)
+    {
+        <tr><td>@l.LineNo</td><td>@l.Sku</td><td>@l.ProductName</td><td>@l.Quantity</td><td>@((l.UnitPriceCents / 100m).ToString("C"))</td></tr>
+    }
+</table>

@@ -1,0 +1,21 @@
+@model IList<StoreAdmin.Data.CommerceOrderRow>
+@{ ViewBag.Title = "Storefront orders"; }
+<h1>Storefront orders</h1>
+<form method="get">
+    @Html.DropDownList("status", new SelectList(new[] { "", "PLACED", "PAID", "SHIPPED", "CANCELLED" }, (string)ViewBag.Status))
+    <button>Filter</button>
+</form>
+<table>
+    <tr><th>Order</th><th>Customer</th><th>Channel</th><th>Status</th><th>Total</th><th>Placed</th></tr>
+    @foreach (var o in Model)
+    {
+        <tr>
+            <td>@Html.ActionLink(o.OrderNumber, "Details", new { id = o.OrderNumber })</td>
+            <td>@Html.ActionLink(o.CustomerRef, "Credit", "Customers", new { id = o.CustomerRef }, null)</td>
+            <td>@o.Channel</td>
+            <td>@o.Status</td>
+            <td>@((o.TotalCents / 100m).ToString("C"))</td>
+            <td>@o.PlacedAt.ToLocalTime().ToString("g")</td>
+        </tr>
+    }
+</table>

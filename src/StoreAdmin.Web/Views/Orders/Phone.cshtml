@@ -1,0 +1,19 @@
+@model StoreAdmin.Web.Models.PhoneOrderForm
+@{ ViewBag.Title = "Phone order"; }
+<h1>Phone order</h1>
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary()
+    <p>@Html.LabelFor(m => m.CustomerNo) @Html.TextBoxFor(m => m.CustomerNo)</p>
+    <p>@Html.LabelFor(m => m.ShipToName) @Html.TextBoxFor(m => m.ShipToName)</p>
+    <p>@Html.LabelFor(m => m.Street) @Html.TextBoxFor(m => m.Street)</p>
+    <p>@Html.LabelFor(m => m.City) @Html.TextBoxFor(m => m.City) @Html.TextBoxFor(m => m.Region) @Html.TextBoxFor(m => m.PostalCode) @Html.TextBoxFor(m => m.Country)</p>
+    for (var i = 0; i < Model.Lines.Count; i++)
+    {
+        <p>SKU @Html.TextBoxFor(m => m.Lines[i].Sku) Qty @Html.TextBoxFor(m => m.Lines[i].Quantity)</p>
+    }
+    <p>@Html.LabelFor(m => m.EstimatedTotal) @Html.TextBoxFor(m => m.EstimatedTotal)</p>
+    <p>@Html.CheckBoxFor(m => m.ManagerApproved) Manager approved</p>
+    <button>Submit to ERP</button>
+}
